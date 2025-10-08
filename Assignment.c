@@ -22,7 +22,7 @@ int main() {
     scanf("%d", &n);
 
     if (n < 3 || n > 10) {
-        printf("❌ Invalid size!\n");
+        printf("Invalid size!\n");
         return 1;
     }
 
@@ -37,7 +37,7 @@ int main() {
         case 1: totalPlayers = 2; break;
         case 2: totalPlayers = 2; break;
         case 3: totalPlayers = 3; break;
-        default: printf("❌ Wrong option!\n"); return 1;
+        default: printf("Wrong option!\n"); return 1;
     }
 
     char board[MAX][MAX];
@@ -59,7 +59,7 @@ int main() {
     int turn = 0;
     while (1) {
         showBoard(board, n);
-        printf("👉 Turn: Player %d (%c)\n", turn+1, symbols[turn]);
+        printf("Turn: Player %d (%c)\n", turn+1, symbols[turn]);
 
         if (type[turn] == 0)
             playerMove(board, n, symbols[turn]);
@@ -68,12 +68,12 @@ int main() {
 
         if (hasWinner(board, n, symbols[turn])) {
             showBoard(board, n);
-            printf("🎉 Player %d (%c) WINS!\n", turn+1, symbols[turn]);
+            printf("Player %d (%c) WINS!\n", turn+1, symbols[turn]);
             break;
         }
         if (isFull(board, n)) {
             showBoard(board, n);
-            printf("🤝 Draw! No moves left.\n");
+            printf("Draw! No moves left.\n");
             break;
         }
         turn = (turn+1) % totalPlayers;
@@ -147,7 +147,7 @@ void playerMove(char board[MAX][MAX], int n, char sym) {
         r--; c--;
         if (isValid(board,n,r,c)) {
             board[r][c]=sym; break;
-        } else printf("⚠ Invalid! Try again.\n");
+        } else printf("Invalid! Try again.\n");
     }
 }
 
@@ -158,7 +158,7 @@ void computerMove(char board[MAX][MAX], int n, char sym, char enemy) {
         if (isValid(board,n,i,j)) {
             board[i][j]=sym;
             if (hasWinner(board,n,sym)) {
-                printf("🤖 AI plays (%d,%d) to win\n",i+1,j+1);
+                printf("AI plays (%d,%d) to win\n",i+1,j+1);
                 return;
             }
             board[i][j]='-';
@@ -170,7 +170,7 @@ void computerMove(char board[MAX][MAX], int n, char sym, char enemy) {
             board[i][j]=enemy;
             if (hasWinner(board,n,enemy)) {
                 board[i][j]=sym;
-                printf("🤖 AI blocks at (%d,%d)\n",i+1,j+1);
+                printf("AI blocks at (%d,%d)\n",i+1,j+1);
                 return;
             }
             board[i][j]='-';
@@ -179,5 +179,5 @@ void computerMove(char board[MAX][MAX], int n, char sym, char enemy) {
 
     do { r=rand()%n; c=rand()%n; } while(!isValid(board,n,r,c));
     board[r][c]=sym;
-    printf("🤖 AI random move (%d,%d)\n",r+1,c+1);
+    printf("AI random move (%d,%d)\n",r+1,c+1);
 }
